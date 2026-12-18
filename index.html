@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Суд над провинившимся ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ background:radial-gradient(ellipse at top,#293c68,#11182f 70%);
+ color:#fff;font-family:Arial,sans-serif;
+ display:flex;justify-content:center;align-items:center;
+ padding:20px;overflow-x:hidden;
+}
+#stars{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{
+ position:absolute;background:white;border-radius:50%;
+ animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{from{opacity:.2}to{opacity:1}}
+.heartFloat{
+ position:absolute;bottom:-30px;
+ animation:floatUp 7s linear infinite;
+ opacity:.7;
+}
+@keyframes floatUp{
+ to{transform:translateY(-110vh) rotate(30deg);opacity:0}
+}
+.card{
+ position:relative;z-index:2;
+ width:100%;max-width:430px;
+ background:#ffffff12;
+ border:1px solid #ffffff30;
+ backdrop-filter:blur(16px);
+ border-radius:28px;padding:27px 21px;
+ box-shadow:0 15px 50px #0005;
+ text-align:center;
+}
+h1{font-size:27px;color:#ffd2e6}
+h2{font-size:22px;color:#ffd2e6}
+p{line-height:1.65;color:#f1e8f4;font-size:16px}
+.top{display:flex;justify-content:space-between;font-size:12px;color:#d7c6e7}
+.progress{
+ height:6px;background:#ffffff20;
+ border-radius:10px;margin:17px 0;overflow:hidden
+}
+#bar{height:100%;width:0;background:#f38bb8;transition:.4s}
+button{
+ border:1px solid #ffb6d5;
+ border-radius:18px;padding:14px 18px;
+ background:linear-gradient(135deg,#f48ab8,#bd68a9);
+ color:#24152f;font-weight:bold;font-size:15px;
+ cursor:pointer;margin:6px;
+ transition:.2s;
+}
+button:active{transform:scale(.94)}
+.secondary{
+ background:#ffffff12;color:white;border:1px solid #ffffff40
+}
+.screen{animation:appear .5s ease}
+@keyframes appear{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.hidden{display:none!important}
+.big{font-size:58px;margin:15px}
+.evidence{
+ background:#ffffff12;border:1px solid #ffffff30;
+ border-radius:17px;padding:17px;margin:12px 0;
+ cursor:pointer;transition:.25s;text-align:left;
+}
+.evidence:active{transform:scale(.97)}
+.evidence strong{color:#ffd2e6}
+.evidence small{display:block;color:#cbbbd9;margin-top:6px}
+#modal{
+ position:fixed;inset:0;z-index:10;
+ background:#080d1ddd;display:flex;
+ align-items:center;justify-content:center;padding:20px
+}
+.modalbox{
+ background:#293451;border:1px solid #ffadd1;
+ padding:27px;border-radius:23px;
+ max-width:350px;width:100%;text-align:center
+}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+
+<div class="card">
+<div class="top">
+<span>⚖️ ДЕЛО № 2911</span>
+<span id="stage">РАССЛЕДОВАНИЕ</span>
+</div>
+<div class="progress"><div id="bar"></div></div>
+
+<section id="s0" class="screen">
+<div class="big">⚖️</div>
+<h1>Суд над провинившимся</h1>
+<p>Открыто очень важное дело.<br><br>
+Один молодой человек подозревается в совершении романтического преступления...</p>
+<p style="color:#ffb6d5">Дата происшествия: 29 ноября ❤️</p>
+<button onclick="go(1)">Начать расследование 💌</button>
+</section>
+
+<section id="s1" class="screen hidden">
+<div class="big">🔍</div>
+<h2>Первое обвинение</h2>
+<p>Подсудимый забыл одну очень важную дату — день, когда началась история двух людей.</p>
+<p>Но прежде чем выносить приговор, суд должен изучить доказательства.</p>
+<button onclick="go(2)">Изучить доказательства</button>
+</section>
+
+<section id="s2" class="screen hidden">
+<h2>📂 Материалы дела</h2>
+<p>Нажми на каждую улику, чтобы изучить её.</p>
+
+<div class="evidence" onclick="showEvidence(0)">
+<strong>💌 Улика №1 — Письмо</strong>
+<small>Что подсудимый хочет сказать...</small>
+</div>
+<div class="evidence" onclick="showEvidence(1)">
+<strong>❤️ Улика №2 — Признание</strong>
+<small>Самое главное доказательство.</small>
+</div>
+<div class="evidence" onclick="showEvidence(2)">
+<strong>🌙 Улика №3 — Будущее</strong>
+<small>Что он хочет дальше?</small>
+</div>
+<button id="nextEvidence" disabled onclick="go(3)" style="opacity:.45">Перейти к допросу</button>
+</section>
+
+<section id="s3" class="screen hidden">
+<div class="big">🕵️</div>
+<h2>Допрос подсудимого</h2>
+<p>Суд задаёт очень серьёзный вопрос.</p>
+<p><strong>Почему ты забыл 29 ноября?</strong></p>
+<button onclick="answer(0)">Я забывчивый и виноват</button>
+<button class="secondary" onclick="answer(1)">Заговор календаря!</button>
+<p id="answerText"></p>
+<button id="answerNext" class="hidden" onclick="go(4)">Продолжить</button>
+</section>
+
+<section id="s4" class="screen hidden">
+<div class="big">⚖️</div>
+<h2>Время вынести приговор</h2>
+<p>Любимая, подсудимый признаёт свою вину и просит у тебя прощения.</p>
+<p>Какое наказание ты ему назначишь?</p>
+<div style="position:relative;height:100px">
+<button onclick="finish()" style="position:absolute;left:8%;top:5px">Простить ❤️</button>
+<button id="noBtn" class="secondary" style="position:absolute;right:5%;top:5px"
+onclick="runAway()">Не прощу 😈</button>
+</div>
+<p id="hint" style="color:#ffb6d5"></p>
+</section>
+
+<section id="s5" class="screen hidden">
+<div class="big">💗</div>
+<h1>ПРИГОВОР ОГЛАШЁН!</h1>
+<p>Подсудимый обязан каждый день напоминать тебе, как сильно он тебя любит, беречь тебя и стараться делать счастливой.</p>
+<p style="font-size:19px;color:#ffb6d5">
+Любимая, я очень тебя люблю. ❤️
+</p>
+<p>29 ноября — дата, которую я хочу хранить в сердце. Спасибо, что ты у меня есть.</p>
+<p>Я могу ошибаться и иногда забывать что-то, но я хочу становиться лучше ради нас.</p>
+<div class="big">💕</div>
+<h2>Наша история только начинается...</h2>
+<button onclick="showSecret()">Открыть последнее письмо 💌</button>
+</section>
+
+</div>
+
+<div id="modal" class="hidden" onclick="closeModal()">
+<div class="modalbox" onclick="event.stopPropagation()">
+<div class="big" id="modalIcon">💌</div>
+<h2 id="modalTitle"></h2>
+<p id="modalText"></p>
+<button onclick="closeModal()">Закрыть ❤️</button>
+</div>
+</div>
+
+<script>
+const stars=document.getElementById('stars');
+for(let i=0;i<75;i++){
+ let s=document.createElement('div');
+ s.className='star';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ s.style.width=s.style.height=(Math.random()*3+1)+'px';
+ s.style.animationDelay=Math.random()*3+'s';
+ stars.appendChild(s);
+}
+for(let i=0;i<12;i++){
+ let h=document.createElement('div');
+ h.className='heartFloat';
+ h.textContent='♥';
+ h.style.left=Math.random()*100+'%';
+ h.style.animationDelay=Math.random()*7+'s';
+ h.style.fontSize=(12+Math.random()*17)+'px';
+ h.style.color='#f38bb8';
+ stars.appendChild(h);
+}
+
+let current=0;
+let opened=[false,false,false];
+
+function go(n){
+ document.getElementById('s'+current).classList.add('hidden');
+ current=n;
+ let next=document.getElementById('s'+n);
+ next.classList.remove('hidden');
+ next.classList.remove('screen');
+ void next.offsetWidth;
+ next.classList.add('screen');
+ document.getElementById('bar').style.width=(n*20)+'%';
+ document.getElementById('stage').textContent=
+ ['НАЧАЛО','ОБВИНЕНИЕ','УЛИКИ','ДОПРОС','ПРИГОВОР','ЗАВЕРШЕНИЕ'][n];
+}
+const evidence=[
+ ['💌','Письмо подсудимого','Любимая, прости меня за забывчивость. Я не хочу, чтобы ты думала, будто эта дата для меня ничего не значит. Наша история очень важна для меня.'],
+ ['❤️','Главное признание','Я люблю тебя не за какую-то одну вещь. Мне дорога твоя улыбка, твой характер, твой голос и просто то, что ты есть в моей жизни.'],
+ ['🌙','Планы на будущее','Я хочу, чтобы впереди у нас было ещё много совместных дат, приключений, смешных моментов и воспоминаний.']
+];
+function showEvidence(i){
+ opened[i]=true;
+ document.getElementById('modalIcon').textContent=evidence[i][0];
+ document.getElementById('modalTitle').textContent=evidence[i][1];
+ document.getElementById('modalText').textContent=evidence[i][2];
+ document.getElementById('modal').classList.remove('hidden');
+ if(opened.every(Boolean)){
+ let b=document.getElementById('nextEvidence');
+ b.disabled=false;b.style.opacity='1';
+ b.textContent='Все улики изучены! Дальше ❤️';
+ }
+}
+function closeModal(){
+ document.getElementById('modal').classList.add('hidden');
+}
+function answer(n){
+ document.getElementById('answerText').textContent=
+ n===0?'Признание принято! Суд учитывает искреннее раскаяние подсудимого. ❤️':
+ 'Суд отклонил версию о заговоре календаря 😂 Но оценил попытку!';
+ document.getElementById('answerNext').classList.remove('hidden');
+}
+function runAway(){
+ let b=document.getElementById('noBtn');
+ b.style.left=Math.random()*55+'%';
+ b.style.right='auto';
+ b.style.top=Math.random()*65+'px';
+ document.getElementById('hint').textContent='Ахаххахахаахах, подсудимый не согласен с таким решением 😂';
+}
+function finish(){
+ go(5);
+ document.getElementById('bar').style.width='100%';
+ for(let i=0;i<35;i++){
+ let h=document.createElement('div');
+ h.className='heartFloat';
+ h.textContent='💗';
+ h.style.left=Math.random()*100+'%';
+ h.style.animationDuration=(3+Math.random()*4)+'s';
+ stars.appendChild(h);
+ }
+}
+function showSecret(){
+ document.getElementById('modalIcon').textContent='💗';
+ document.getElementById('modalTitle').textContent='Только для тебя';
+ document.getElementById('modalText').textContent=
+ 'Если бы мне снова предложили прожить все дни с самого начала, я бы всё равно хотел встретить тебя. Любимая, спасибо за нашу историю. Я хочу продолжать её вместе с тобой. ❤️';
+ document.getElementById('modal').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
