@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Суд над провинившимся ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:radial-gradient(ellipse at top,#34466e,#17213e 55%,#101426);
+ font-family:Arial,sans-serif;
+ color:#f8e9f1;
+ overflow:hidden;
+ text-align:center;
+ padding:20px;
+}
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ background-image:
+ radial-gradient(2px 2px at 10% 20%,white 99%,transparent),
+ radial-gradient(2px 2px at 80% 30%,white 99%,transparent),
+ radial-gradient(2px 2px at 40% 75%,white 99%,transparent),
+ radial-gradient(2px 2px at 70% 85%,white 99%,transparent),
+ radial-gradient(2px 2px at 25% 55%,white 99%,transparent);
+ background-size:180px 180px;
+ opacity:.7;
+ pointer-events:none;
+}
+.card{
+ position:relative;
+ z-index:1;
+ background:#ffffff12;
+ backdrop-filter:blur(15px);
+ border:1px solid #ffffff35;
+ padding:30px 22px;
+ border-radius:28px;
+ width:100%;
+ max-width:390px;
+ box-shadow:0 12px 50px #0005;
+}
+h1{font-size:27px;color:#ffd9e8}
+p{font-size:17px;line-height:1.7}
+button{
+ border:1px solid #ffffff50;
+ border-radius:30px;
+ padding:14px 22px;
+ background:#e88bb4;
+ color:#24152b;
+ font-size:16px;
+ margin:8px;
+ cursor:pointer;
+ font-weight:bold;
+}
+button:hover{background:#ffc0da}
+.heart{font-size:45px;margin:10px}
+#message{min-height:100px}
+.small{font-size:13px;color:#d4c2e8}
+.moon{
+ position:fixed;
+ top:35px;
+ right:35px;
+ font-size:55px;
+ opacity:.9;
+}
+</style>
+</head>
+<body>
+<div class="moon">🌙</div>
+<div class="card">
+<div class="heart">💗</div>
+<h1>Суд над провинившимся</h1>
+<p id="message">
+Внимание! Открыто очень важное романтическое дело.
+<br><br>
+Один молодой человек подозревается в забывании особенной даты...
+</p>
+<div id="buttons">
+<button onclick="step1()">Узнать обвинение 💌</button>
+</div>
+<p class="small">Дело № 29.11 ❤️</p>
+</div>
+<script>
+let buttons=document.getElementById("buttons");
+let message=document.getElementById("message");
+
+function step1(){
+ message.innerHTML="Обвиняемый забыл, что 29 ноября — день, когда началась одна очень красивая история. ❤️";
+ buttons.innerHTML='<button onclick="step2()">Продолжить</button>';
+}
+function step2(){
+ message.innerHTML="Но есть смягчающие обстоятельства... Он очень сильно любит одну девушку, считает её особенной и хочет создавать с ней ещё много счастливых воспоминаний.";
+ buttons.innerHTML='<button onclick="step3()">Огласить приговор ❤️</button>';
+}
+function step3(){
+ message.innerHTML="Подсудимый признаёт свою вину и просит прощения у самой прекрасной девушки. Какой будет приговор?";
+ buttons.innerHTML='<button onclick="finish()">Простить ❤️</button><button onclick="finish()">Пусть ещё помучается 🥹 </button>';
+}
+function finish(){
+ message.innerHTML="ПРИГОВОР ОГЛАШЁН! ❤️<br><br>Обвиняемый обязан каждый день напоминать тебе, как сильно он тебя любит, беречь тебя и делать счастливой.<br><br>Любимая, я очень тебя люблю. И 29 ноября — дата, которую я хочу хранить в сердце. Спасибо, что ты у меня есть. 💗";
+ buttons.innerHTML='<div class="heart">💕💗💕</div><p>Конец дела. Но начало нашей истории продолжается...</p>';
+}
+</script>
+</body>
+</html>
